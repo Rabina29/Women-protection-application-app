@@ -197,6 +197,8 @@ function App() {
   function handleLogout() {
     setUserEmail("");
     setUserToken("");
+    localStorage.removeItem("userEmail");
+    localStorage.removeItem("userToken");
     setMessage("");
     setPage("Login");
   }
@@ -356,6 +358,8 @@ function App() {
         onLogin={(email, token) => {
           setUserEmail(email);
           setUserToken(token);
+          localStorage.setItem("userEmail", email);
+          localStorage.setItem("userToken", token);
           setPage("Home");
         }}
         onRegister={() => setPage("Register")}
@@ -415,9 +419,9 @@ function App() {
         return (
           <>
             <section className="welcome-banner">
-              <div>
+              <div className="welcome-content">
                 <span className="eyebrow">
-                  WOMEN'S SAFETY PLATFORM
+                  🌿 WOMEN'S SAFETY PLATFORM
                 </span>
 
                 <h1>
@@ -427,15 +431,40 @@ function App() {
                 </h1>
 
                 <p>
-                  Stay safe, stay connected. We are here for you.
+                  A safe space for every woman.
+                  Stay confident, connected and protected.
                 </p>
 
-                <button onClick={() => openPage("Emergency SOS")}>
-                  Explore Emergency Support →
-                </button>
-              </div>
+                <div className="hero-actions">
+                  <button onClick={() => openPage("Emergency SOS")}>
+                    🆘 Emergency Support
+                  </button>
 
-              <div className="welcome-art">🛡️</div>
+                  <button
+                    className="hero-secondary"
+                    onClick={() => openPage("Safety Tips")}
+                  >
+                    Explore Safety Tips →
+                  </button>
+                </div>
+
+                <small className="hero-note">
+                  ♡ Your safety matters. You are never alone.
+                </small>
+              </div>
+<div className="welcome-image-box">
+  <img
+  src="/women-safety.png/women%20safety.png"
+    alt="Women Safety"
+    className="welcome-image"
+  />
+</div>
+              <div className="welcome-art">
+                <span className="art-leaf">🌿</span>
+                <span className="art-flower">🌸</span>
+                <span className="art-woman">👩🏻</span>
+                <span className="art-flower second">🌷</span>
+              </div>
             </section>
 
             <div className="section-heading">
@@ -443,7 +472,6 @@ function App() {
                 <span className="eyebrow">YOUR SAFETY TOOLS</span>
                 <h2>Explore Features</h2>
               </div>
-
               <span className="muted">Choose a service</span>
             </div>
 
@@ -458,11 +486,11 @@ function App() {
                 ["Public Transport Complaint", "Submit a public transport complaint.", "🚌"],
                 ["Safety Check-in Timer", "Set a timer to confirm you are safe.", "⏱️"],
                 ["Evidence Locker", "Store and view your important evidence.", "🔐"],
-                ["Direct Complaint Submission", "Submit a complaint through the demo platform.", "📨"],
+                ["Direct Complaint Submission", "Submit a complaint through the platform.", "📨"],
                 ["Live Location Sharing", "Share your current location securely.", "📍"],
                 ["Personal Safety Checklist", "Check your safety before going outside.", "✓"],
                 ["Women Safety Awareness Quiz", "Test your knowledge about women's safety.", "📝"],
-                ["Self-Defense Learning Cards", "Learn simple personal safety and self-defense tips.", "🥋"],
+                ["Self-Defense Learning Cards", "Learn simple personal safety tips.", "🥋"],
                 ["Women Rights & Legal Guide", "Learn about women's rights and safety.", "⚖️"],
                 ["Help & FAQ", "Find answers to common questions.", "❓"],
               ].map(([name, description, icon]) => (
@@ -483,19 +511,15 @@ function App() {
               <section className="content-card sos-card">
                 <span className="eyebrow">NEED HELP?</span>
                 <h2>Emergency Support</h2>
-
                 <p>
-                  If you are in immediate danger, contact emergency
-                  services.
+                  If you are in immediate danger, contact emergency services.
                 </p>
-
                 <button
                   className="sos-button"
                   onClick={() => openPage("Emergency SOS")}
                 >
                   🆘 SOS — Get Help
                 </button>
-
                 <small>
                   SOS alerts are saved in the application database.
                 </small>
@@ -553,12 +577,16 @@ function App() {
             </div>
           </>
         );
-case "Women Rights & Legal Guide":
-  return <LegalGuide />;
-  case "Help & FAQ":
-  return <HelpFAQ />;
-  case "Emergency Message Templates":
-  return <EmergencyMessageTemplates />;
+
+      case "Women Rights & Legal Guide":
+        return <LegalGuide />;
+
+      case "Help & FAQ":
+        return <HelpFAQ />;
+
+      case "Emergency Message Templates":
+        return <EmergencyMessageTemplates />;
+
       case "Live Location Sharing":
         return (
           <LiveLocation
@@ -673,32 +701,42 @@ case "Women Rights & Legal Guide":
 
             <button
               onClick={async () => {
-                const userEmail = localStorage.getItem("userEmail");
+                const savedEmail = localStorage.getItem("userEmail");
 
-                if (!userEmail) {
+                if (!savedEmail) {
                   alert("Please login first.");
                   return;
                 }
 
                 try {
                   for (const contact of contacts) {
-                    if (!contact.name || !contact.phone) continue;
+                    if (!contact.name.trim() || !contact.phone.trim()) {
+                      continue;
+                    }
 
-                    await fetch("http://localhost:5000/api/contacts", {
-                      method: "POST",
-                      headers: {
-                        "Content-Type": "application/json",
-                      },
-                      body: JSON.stringify({
-                        userEmail,
-                        name: contact.name,
-                        phone: contact.phone,
-                      }),
-                    });
+                    const response = await fetch(
+                      "http://localhost:5000/api/contacts",
+                      {
+                        method: "POST",
+                        headers: {
+                          "Content-Type": "application/json",
+                        },
+                        body: JSON.stringify({
+                          userEmail: savedEmail,
+                          name: contact.name,
+                          phone: contact.phone,
+                        }),
+                      }
+                    );
+
+                    if (!response.ok) {
+                      throw new Error("Contact save failed.");
+                    }
                   }
 
                   alert("Contacts saved successfully!");
                 } catch (error) {
+                  console.log("Contact Error:", error);
                   alert("Failed to save contacts.");
                 }
               }}

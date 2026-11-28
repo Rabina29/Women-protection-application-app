@@ -248,17 +248,19 @@ a {
   background: #345a42;
 }
 
-.welcome-art {
-  font-size: 115px;
-  background: #ffffff80;
-  width: 170px;
-  height: 170px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  margin-right: 40px;
+.welcome-image-box {
+  width: 450px;
+  height: 390px;
+  flex-shrink: 0;
+  margin-right: -35px;
 }
 
+.welcome-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 20px;
+}
 /* FEATURE CARDS */
 
 .section-heading {
@@ -973,5 +975,114 @@ footer {
     grid-template-columns: 1fr;
   }
 }
+body {
+  background: #e1eadc !important;
+}
 
+/* BEAUTIFUL SAGE GREEN HERO */
+
+.welcome-banner {
+  background: linear-gradient(120deg, #e4eddf, #f8f3e9);
+  border: 1px solid #dce8d6;
+  border-radius: 25px;
+  padding: 30px 25px;
+  min-height: 500px;
+  box-shadow: 0 8px 25px rgba(41, 75, 58, 0.08);
+}
+
+.welcome-content {
+  max-width: 540px;
+}
+
+.welcome-banner h1 {
+  color: #294b3a;
+  font-size: clamp(35px, 4vw, 48px);
+  line-height: 1.15;
+}
+
+.welcome-banner p {
+  color: #647966;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.welcome-banner .eyebrow {
+  color: #64836a;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.hero-actions button {
+  background: #426c50;
+  border-radius: 25px;
+  padding: 13px 20px;
+}
+
+.hero-actions .hero-secondary {
+  background: #fffefa;
+  color: #426c50;
+  border: 1px solid #b9cbb5;
+}
+
+.hero-note {
+  display: block;
+  color: #718774;
+  margin-top: 20px;
+}
+
+.welcome-art {
+  position: relative;
+  background: #d5e4d0;
+  border: 10px solid #edf3e8;
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  margin-right: 35px;
+}
+
+.art-woman {
+  font-size: 85px;
+  z-index: 2;
+}
+
+.art-leaf,
+.art-flower {
+  position: absolute;
+  font-size: 35px;
+}
+
+.art-leaf {
+  top: 5px;
+  left: 0;
+}
+
+.art-flower {
+  right: 0;
+  top: 15px;
+}
+
+.art-flower.second {
+  bottom: 5px;
+  right: 5px;
+  top: auto;
+}
+
+@media (max-width: 650px) {
+  .welcome-banner {
+    padding: 28px 22px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 25px;
+  }
+
+  .welcome-art {
+    align-self: center;
+    margin: 0;
+  }
+}
 

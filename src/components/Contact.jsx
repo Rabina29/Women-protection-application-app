@@ -35,6 +35,7 @@ function Contact() {
 
   useEffect(() => {
     loadContacts();
+    setContacts((prev) => [...prev, data.contact]);
   }, []);
 
   // Save contact
