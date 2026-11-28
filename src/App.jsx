@@ -23,6 +23,7 @@ import WomenSafetyQuiz from "./pages/WomenSafetyQuiz";
 import SelfDefenseCards from "./pages/SelfDefenseCards";
 import HelpFAQ from "./components/HelpFAQ";
 import EmergencyMessageTemplates from "./components/EmergencyMessageTemplates";
+import EmergencyPreparationGuide from "./pages/EmergencyPreparationGuide";
 
 function App() {
   const [page, setPage] = useState("Login");
@@ -76,6 +77,7 @@ function App() {
     "Women Rights & Legal Guide",
     "Help & FAQ",
     "Emergency Message Templates",
+    "Emergency Preparation Guide",
   ];
 
   const icons = {
@@ -101,6 +103,7 @@ function App() {
     "Women Rights & Legal Guide": "⚖️",
     "Help & FAQ": "❓",
     "Emergency Message Templates": "📩",
+    "Emergency Preparation Guide": "🛡️",
   };
 
   useEffect(() => {
@@ -577,16 +580,14 @@ function App() {
             </div>
           </>
         );
-
-      case "Women Rights & Legal Guide":
-        return <LegalGuide />;
-
-      case "Help & FAQ":
-        return <HelpFAQ />;
-
-      case "Emergency Message Templates":
-        return <EmergencyMessageTemplates />;
-
+case "Women Rights & Legal Guide":
+  return <LegalGuide />;
+  case "Help & FAQ":
+  return <HelpFAQ />;
+  case "Emergency Message Templates":
+  return <EmergencyMessageTemplates />;
+  case "Emergency Preparation Guide":
+  return <EmergencyPreparationGuide />;
       case "Live Location Sharing":
         return (
           <LiveLocation
